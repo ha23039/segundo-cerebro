@@ -194,6 +194,8 @@ function TableView({ id }: { id: string }) {
         open={showFilters}
         hidden={view.hidden}
         onToggleColumn={view.toggleColumn}
+        freeze={view.freeze}
+        onFreeze={view.setFreeze}
         onChange={view.setRules}
         onSaveView={view.saveView}
         onDeleteView={view.deleteView}
@@ -235,6 +237,7 @@ function TableView({ id }: { id: string }) {
         onOpenItems={(rowId, columnId) => setItems({ rowId, columnId })}
         onEditColumn={setEditingColumn}
         onOpenRow={setOpenRow}
+        freezeFirst={view.freeze}
       />
       {columns.length > 0 && rows.length === 0 && <p className="empty">Sin filas todavía. Pulsa «Añadir fila».</p>}
 

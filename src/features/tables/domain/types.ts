@@ -27,6 +27,8 @@ export interface ColumnOptions {
   default?: string
   /** `signo`: verde si el valor es positivo, rojo si es negativo (número y fórmula). */
   tone?: 'signo'
+  /** Ancho de la columna en píxeles; sin él, se ajusta al contenido. */
+  width?: number
 }
 
 export interface TableColumn {
@@ -63,6 +65,14 @@ export interface JournalTable {
   /** Filas de la tabla; solo viene en el listado. */
   rowCount?: number
 }
+
+/** Anchos que se pueden elegir para una columna. */
+export const COLUMN_WIDTHS = [
+  { px: 90, label: 'Estrecha' },
+  { px: 140, label: 'Normal' },
+  { px: 220, label: 'Ancha' },
+  { px: 320, label: 'Muy ancha' },
+] as const
 
 export const LIMITS = {
   tableName: 60,

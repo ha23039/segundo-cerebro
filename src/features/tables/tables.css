@@ -21,6 +21,8 @@
 .grid thead th { position: sticky; top: 0; z-index: 2; background: var(--bg); }
 .grid .grid-corner, .grid .grid-rownum { position: sticky; left: 0; z-index: 1; min-width: 44px; width: 44px; text-align: center; color: var(--muted); font-weight: 500; background: var(--bg); }
 .grid thead .grid-corner { z-index: 3; }
+.grid .is-frozen { position: sticky; left: 44px; z-index: 1; box-shadow: 1px 0 0 var(--border); }
+.grid thead .is-frozen { z-index: 3; }
 .grid .grid-actions-head, .grid .grid-actions { min-width: 96px; border-right: 0; padding: 0 6px; }
 .grid tfoot td, .grid tfoot th { position: sticky; bottom: 0; z-index: 1; background: var(--bg); border-bottom: 0; }
 .grid tfoot .grid-rownum { z-index: 2; }

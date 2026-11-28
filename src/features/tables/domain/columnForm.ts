@@ -1,6 +1,6 @@
 import { parseNumber } from './cells'
 import { formulaRefs, parseFormula } from './formula'
-import { LIMITS, type ColumnOptions, type ColumnType, type Footer, type TableColumn } from './types'
+import { COLUMN_WIDTHS, LIMITS, type ColumnOptions, type ColumnType, type Footer, type TableColumn } from './types'
 
 export interface ColumnFormInput {
   name: string
@@ -15,6 +15,8 @@ export interface ColumnFormInput {
   defaultValue?: string
   /** Colorear según el signo (solo número y fórmula). */
   signTone?: boolean
+  /** Ancho en píxeles como texto; vacío = automático. */
+  width?: string
 }
 
 export type ColumnFormErrors = Partial<Record<'name' | 'choices' | 'formula' | 'decimals' | 'default', string>>
@@ -74,6 +76,9 @@ export function validateColumnForm(input: ColumnFormInput, others: readonly Tabl
       }
     }
   }
+
+  const w = Number(input.width ?? '')
+  if (COLUMN_WIDTHS.some((o) => o.px === w)) options.width = w
 
   const dv = (input.defaultValue ?? '').trim()
   if (dv) {

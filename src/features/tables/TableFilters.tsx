@@ -18,6 +18,8 @@ interface Props {
   /** Columnas ocultas en este dispositivo. */
   hidden: string[]
   onToggleColumn(id: string): void
+  freeze: boolean
+  onFreeze(on: boolean): void
   /** Controles extra al principio del panel (p. ej. ordenar). */
   children?: ReactNode
   onChange(rules: FilterRule[]): void
@@ -35,7 +37,7 @@ function describe(rule: FilterRule, columns: readonly TableColumn[]): string {
 }
 
 /** Filtros de la tabla: atajos, reglas propias y vistas guardadas. */
-export function TableFilters({ columns, rules, saved, month, shown, total, open, hidden, onToggleColumn, children, onChange, onSaveView, onDeleteView }: Props) {
+export function TableFilters({ columns, rules, saved, month, shown, total, open, hidden, onToggleColumn, freeze, onFreeze, children, onChange, onSaveView, onDeleteView }: Props) {
   const [adding, setAdding] = useState(false)
   const [columnId, setColumnId] = useState('')
   const [op, setOp] = useState<FilterOp>('eq')
@@ -93,6 +95,10 @@ export function TableFilters({ columns, rules, saved, month, shown, total, open,
             )
           })}
         </div>
+        <label className="choice">
+          <input type="checkbox" checked={freeze} onChange={(e) => onFreeze(e.target.checked)} />
+          <span>Fijar la primera columna al desplazar</span>
+        </label>
       </details>
       <div className="filter-row">
         <span className="eyebrow">Filtrar</span>

@@ -1,4 +1,4 @@
-import { useRef, useState, type ClipboardEvent, type KeyboardEvent } from 'react'
+import { useRef, useState, type ClipboardEvent, type CSSProperties, type KeyboardEvent } from 'react'
 import { displayCell, formatResult, sanitizeCell } from './domain/cells'
 import { ChoiceDialog } from './ChoiceDialog'
 import { numberOf } from './domain/analysis'
@@ -16,6 +16,8 @@ interface Props {
   onOpenItems(rowId: string, columnId: string): void
   onEditColumn(columnId: string): void
   onOpenRow(rowId: string): void
+  /** Deja la primera columna fija al desplazar. */
+  freezeFirst?: boolean
 }
 
 const sameValue = (a: CellValue, b: CellValue) => JSON.stringify(a) === JSON.stringify(b)
@@ -37,7 +39,10 @@ const typeHint = (col: TableColumn) => ({ texto: 'texto', numero: 'número', fec
  * para reemplazar, Supr para vaciar, Tab y Enter para pasar a la siguiente. Listas de opciones, fechas y casillas se
  * cambian directamente; las listas de ítems se abren en un diálogo.
  */
-export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenItems, onEditColumn, onOpenRow }: Props) {
+/** Ancho elegido para la columna (en una sola regla para cabecera, celdas y pie). */
+const widthStyle = (col: TableColumn): CSSProperties | undefined => (col.options.width ? { width: col.options.width, minWidth: col.options.width, maxWidth: col.options.width } : undefined)
+
+export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenItems, onEditColumn, onOpenRow, freezeFirst }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [cursor, setActive] = useState({ r: 0, c: 0 })
   const [editing, setEditing] = useState<{ r: number; c: number; draft: string } | null>(null)
@@ -246,7 +251,7 @@ export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenIte
                 <span className="visually-hidden">Fila</span>
               </th>
               {columns.map((col) => (
-                <th key={col.id} scope="col">
+                <th key={col.id} scope="col" className={freezeFirst && col.id === columns[0]?.id ? 'is-frozen' : undefined} style={widthStyle(col)}>
                   <button type="button" className="grid-head" onClick={() => onEditColumn(col.id)}>
                     <span className="visually-hidden">Editar columna </span>
                     <span className="grid-head-name">{col.name}</span>
@@ -408,7 +413,7 @@ export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenIte
                     )
                   }
                   return (
-                    <td key={col.id} className={`${col.type === 'formula' ? 'is-formula' : ''}${toneOf(col, row)}`.trim() || undefined}>
+                    <td key={col.id} className={`${col.type === 'formula' ? 'is-formula' : ''}${toneOf(col, row)}${freezeFirst && col.id === columns[0]?.id ? ' is-frozen' : ''}`.trim() || undefined} style={widthStyle(col)}>
                       {body}
                     </td>
                   )
@@ -429,10 +434,10 @@ export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenIte
                 </th>
                 {columns.map((col) => {
                   const kind = (col.type === 'numero' || col.type === 'formula') && col.options.footer !== 'ninguno' ? col.options.footer : undefined
-                  if (!kind) return <td key={col.id} />
+                  if (!kind) return <td key={col.id} className={freezeFirst && col.id === columns[0]?.id ? 'is-frozen' : undefined} style={widthStyle(col)} />
                   const v = formatResult(footerValue(kind, col, rows, computed), col.options.decimals)
                   return (
-                    <td key={col.id} className="grid-foot is-num">
+                    <td key={col.id} className={`grid-foot is-num${freezeFirst && col.id === columns[0]?.id ? ' is-frozen' : ''}`} style={widthStyle(col)}>
                       <span className="muted small">{kind === 'suma' ? 'Suma' : 'Media'}</span> {v}
                     </td>
                   )

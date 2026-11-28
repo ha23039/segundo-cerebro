@@ -7,6 +7,12 @@ const base: ColumnFormInput = { name: 'Nueva', type: 'texto', choices: '', formu
 const others = [col('a', 'Entrada', 'numero'), col('b', 'Salida', 'numero'), col('c', 'Activo', 'texto'), col('d', 'Doble', 'formula')]
 
 describe('validateColumnForm', () => {
+  it('guarda el ancho solo si es uno de los permitidos', () => {
+    expect(validateColumnForm({ ...base, width: '220' }, others)).toMatchObject({ ok: true, value: { options: { width: 220 } } })
+    expect(validateColumnForm({ ...base, width: '999' }, others)).toEqual({ ok: true, value: { name: 'Nueva', type: 'texto', options: {} } })
+    expect(validateColumnForm({ ...base, width: '' }, others)).toEqual({ ok: true, value: { name: 'Nueva', type: 'texto', options: {} } })
+  })
+
   it('acepta una columna de texto', () => {
     expect(validateColumnForm({ ...base, name: '  Motivo ' }, others)).toEqual({ ok: true, value: { name: 'Motivo', type: 'texto', options: {} } })
   })

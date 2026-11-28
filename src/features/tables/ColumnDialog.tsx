@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { toMessage } from '../../lib/errors'
 import { validateColumnForm, type ColumnFormErrors, type ColumnFormInput } from './domain/columnForm'
-import { COLUMN_TYPES, LIMITS, type ColumnOptions, type ColumnType, type Footer, type TableColumn } from './domain/types'
+import { COLUMN_TYPES, COLUMN_WIDTHS, LIMITS, type ColumnOptions, type ColumnType, type Footer, type TableColumn } from './domain/types'
 
 interface Props {
   /** La columna que se edita; sin ella se crea una nueva. */
@@ -29,6 +29,7 @@ function initial(c: TableColumn | undefined): ColumnFormInput {
     footer: c?.options.footer ?? 'ninguno',
     defaultValue: c?.options.default ?? '',
     signTone: c?.options.tone === 'signo',
+    width: c?.options.width === undefined ? '' : String(c.options.width),
   }
 }
 
@@ -202,6 +203,18 @@ export function ColumnDialog({ column, columns, busy, error, canMoveLeft, canMov
             </label>
           </>
         )}
+
+        <div>
+          <label htmlFor="col-width">Ancho</label>
+          <select id="col-width" value={form.width ?? ''} onChange={(e) => set({ width: e.target.value })}>
+            <option value="">Automático</option>
+            {COLUMN_WIDTHS.map((o) => (
+              <option key={o.px} value={o.px}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </div>
 
         {error != null && (
           <p role="alert" className="error">

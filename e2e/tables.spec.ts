@@ -493,3 +493,23 @@ test('análisis por mes y plantillas nuevas', async ({ page }) => {
     await expect(page.getByRole('button', { name: new RegExp(`Editar columna ${col}`) })).toBeVisible()
   }
 })
+
+test('ancho de columna y primera columna fija al desplazar', async ({ page }) => {
+  await newTable(page, 'Anchos', /Trading/)
+  await page.getByRole('button', { name: 'Añadir fila' }).click()
+
+  await page.getByRole('button', { name: /Editar columna Par/ }).click()
+  await page.getByRole('dialog').getByLabel('Ancho').selectOption({ label: 'Muy ancha' })
+  await page.getByRole('dialog').getByRole('button', { name: 'Guardar' }).click()
+  const head = page.getByRole('columnheader', { name: /Par/ })
+  await expect.poll(async () => (await head.boundingBox())?.width).toBeGreaterThanOrEqual(318)
+
+  await page.getByRole('button', { name: /^Filtros/ }).click()
+  await page.getByText('Columnas visibles').click()
+  await page.getByLabel('Fijar la primera columna al desplazar').check()
+  const wrap = page.getByRole('region', { name: /^Tabla Anchos/ })
+  const first = page.getByRole('columnheader', { name: /Fecha/ })
+  const before = (await first.boundingBox())!.x
+  await wrap.evaluate((el) => (el.scrollLeft = 400))
+  await expect.poll(async () => Math.abs((await first.boundingBox())!.x - before)).toBeLessThan(2)
+})
