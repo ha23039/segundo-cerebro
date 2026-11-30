@@ -513,3 +513,15 @@ test('ancho de columna y primera columna fija al desplazar', async ({ page }) =>
   await wrap.evaluate((el) => (el.scrollLeft = 400))
   await expect.poll(async () => Math.abs((await first.boundingBox())!.x - before)).toBeLessThan(2)
 })
+
+test('color elegido para cada opción de una lista', async ({ page }) => {
+  await newTable(page, 'Colores', /Trading/)
+  await page.getByRole('button', { name: 'Añadir fila' }).click()
+  await page.getByRole('button', { name: /Editar columna Dirección/ }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Compra', { exact: true }).selectOption({ label: 'Gris' })
+  await dialog.getByRole('button', { name: 'Guardar' }).click()
+  await expect(dialog).toBeHidden()
+  await page.getByRole('combobox', { name: /^Dirección, fila 1/ }).selectOption('Compra')
+  await expect(page.locator('.cell-tag[data-tone="x"]').filter({ has: page.getByRole('combobox', { name: /^Dirección, fila 1/ }) })).toHaveCount(1)
+})

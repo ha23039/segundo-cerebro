@@ -78,6 +78,8 @@ export function useTableMutations(tableId: string) {
     }),
     addColumn: useMutation({ mutationFn: (c: api.NewColumn) => api.createColumn(tableId, c), onSuccess: refetch }),
     updateColumn: useMutation({
+      // En la misma cola que las celdas: el refresco posterior no debe adelantarse a una celda aún por guardar
+      scope: { id: `table-cells-${tableId}` },
       mutationFn: async ({ column, name, type, options, all }: { column: TableColumn; name: string; type?: ColumnType; options: ColumnOptions; all: readonly TableColumn[] }) => {
         await api.updateColumn(column.id, { name, type, options })
         // Si cambió el nombre, las fórmulas que lo citan se actualizan para no romperse

@@ -29,6 +29,16 @@ export interface ColumnOptions {
   tone?: 'signo'
   /** Ancho de la columna en píxeles; sin él, se ajusta al contenido. */
   width?: number
+  /** Color de cada opción de una lista: 0 a 6 son los colores de la paleta y 7 es gris. Las que no figuran se colorean solas. */
+  colors?: Record<string, number>
+}
+
+/** Tono de la etiqueta de una opción (para `data-tone`): el elegido o, si no, uno según su posición en la lista. */
+export function choiceTone(col: Pick<TableColumn, 'options'>, picked: string): string {
+  const own = col.options.colors?.[picked]
+  if (own !== undefined) return own >= 7 ? 'x' : String(own)
+  const i = (col.options.choices ?? []).indexOf(picked)
+  return i >= 0 ? String(i % 7) : 'x'
 }
 
 export interface TableColumn {

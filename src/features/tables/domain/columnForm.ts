@@ -17,6 +17,8 @@ export interface ColumnFormInput {
   signTone?: boolean
   /** Ancho en píxeles como texto; vacío = automático. */
   width?: string
+  /** Color elegido para cada opción (el número como texto); lo que falta se colorea solo. */
+  colors?: Record<string, string>
 }
 
 export type ColumnFormErrors = Partial<Record<'name' | 'choices' | 'formula' | 'decimals' | 'default', string>>
@@ -42,7 +44,16 @@ export function validateColumnForm(input: ColumnFormInput, others: readonly Tabl
     else if (choices.length > LIMITS.choices) errors.choices = `Máximo ${LIMITS.choices} opciones`
     else if (choices.some((c) => c.length > LIMITS.choiceText)) errors.choices = `Cada opción admite hasta ${LIMITS.choiceText} caracteres`
     else if (new Set(choices.map((c) => c.toLowerCase())).size !== choices.length) errors.choices = 'Hay opciones repetidas'
-    else options.choices = choices
+    else {
+      options.choices = choices
+      const colors: Record<string, number> = {}
+      for (const c of choices) {
+        const raw = input.colors?.[c]
+        const n = Number(raw)
+        if (raw && Number.isInteger(n) && n >= 0 && n <= 7) colors[c] = n
+      }
+      if (Object.keys(colors).length) options.colors = colors
+    }
   }
 
   if (input.type === 'numero' || input.type === 'formula') {

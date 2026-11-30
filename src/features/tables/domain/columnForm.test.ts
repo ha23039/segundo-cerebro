@@ -7,6 +7,13 @@ const base: ColumnFormInput = { name: 'Nueva', type: 'texto', choices: '', formu
 const others = [col('a', 'Entrada', 'numero'), col('b', 'Salida', 'numero'), col('c', 'Activo', 'texto'), col('d', 'Doble', 'formula')]
 
 describe('validateColumnForm', () => {
+  it('lista: guarda el color de las opciones que existen y descarta el resto', () => {
+    const r = validateColumnForm({ ...base, type: 'lista', choices: 'Compra\nVenta', colors: { Compra: '2', Venta: '', Otra: '1', X: '9' } }, others)
+    expect(r).toMatchObject({ ok: true, value: { options: { choices: ['Compra', 'Venta'], colors: { Compra: 2 } } } })
+    expect(validateColumnForm({ ...base, type: 'lista', choices: 'A', colors: { A: '7' } }, others)).toMatchObject({ value: { options: { colors: { A: 7 } } } })
+    expect(validateColumnForm({ ...base, type: 'lista', choices: 'A' }, others)).toEqual({ ok: true, value: { name: 'Nueva', type: 'lista', options: { choices: ['A'] } } })
+  })
+
   it('guarda el ancho solo si es uno de los permitidos', () => {
     expect(validateColumnForm({ ...base, width: '220' }, others)).toMatchObject({ ok: true, value: { options: { width: 220 } } })
     expect(validateColumnForm({ ...base, width: '999' }, others)).toEqual({ ok: true, value: { name: 'Nueva', type: 'texto', options: {} } })

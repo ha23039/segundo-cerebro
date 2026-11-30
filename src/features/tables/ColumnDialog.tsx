@@ -30,6 +30,7 @@ function initial(c: TableColumn | undefined): ColumnFormInput {
     defaultValue: c?.options.default ?? '',
     signTone: c?.options.tone === 'signo',
     width: c?.options.width === undefined ? '' : String(c.options.width),
+    colors: Object.fromEntries(Object.entries(c?.options.colors ?? {}).map(([k, v]) => [k, String(v)])),
   }
 }
 
@@ -47,6 +48,7 @@ export function ColumnDialog({ column, columns, busy, error, canMoveLeft, canMov
 
   const set = (patch: Partial<ColumnFormInput>) => setForm((f) => ({ ...f, ...patch }))
   const convertible = column?.type === 'texto'
+  const choiceList = [...new Set(form.choices.split('\n').map((c) => c.trim()).filter(Boolean))]
   const numeric = form.type === 'numero' || form.type === 'formula'
   const refsPool = columns.filter((c) => c.id !== column?.id && (c.type === 'numero' || c.type === 'formula'))
 
@@ -104,6 +106,27 @@ export function ColumnDialog({ column, columns, busy, error, canMoveLeft, canMov
               </p>
             )}
           </div>
+        )}
+
+        {form.type === 'lista' && choiceList.length > 0 && (
+          <fieldset className="choice-colors">
+            <legend>Color de cada opción</legend>
+            {choiceList.map((c, i) => (
+              <div key={c} className="choice-color">
+                <span className="cell-tag choice-swatch" data-tone={form.colors?.[c] ? (Number(form.colors[c]) >= 7 ? 'x' : form.colors[c]) : String(i % 7)} aria-hidden="true" />
+                <label htmlFor={`col-color-${i}`} className="choice-color-name">
+                  {c}
+                </label>
+                <select id={`col-color-${i}`} value={form.colors?.[c] ?? ''} onChange={(e) => set({ colors: { ...form.colors, [c]: e.target.value } })}>
+                  <option value="">Automático</option>
+                  {[0, 1, 2, 3, 4, 5, 6].map((n) => (
+                    <option key={n} value={n}>{`Color ${n + 1}`}</option>
+                  ))}
+                  <option value="7">Gris</option>
+                </select>
+              </div>
+            ))}
+          </fieldset>
         )}
 
         {form.type === 'formula' && (

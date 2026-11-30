@@ -156,3 +156,9 @@
 .col-picker-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 2px 12px; }
 
 .grid-tools { display: flex; gap: 8px; }
+.choice-colors { display: flex; flex-direction: column; gap: 8px; border: 0; padding: 0; margin: 0; }
+.choice-colors legend { font-weight: 600; padding: 0; margin-bottom: 4px; }
+.choice-color { display: grid; grid-template-columns: 20px minmax(0, 1fr) minmax(110px, 40%); align-items: center; gap: 8px; }
+.choice-color select { width: 100%; min-width: 0; }
+.choice-color-name { margin: 0; overflow-wrap: anywhere; }
+.cell-tag.choice-swatch { display: block; min-height: 0; width: 20px; height: 20px; padding: 0; border-radius: 6px; background: color-mix(in srgb, var(--tone) 35%, var(--surface)); border: 1px solid var(--tone); }

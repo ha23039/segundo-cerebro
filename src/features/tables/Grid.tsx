@@ -4,7 +4,7 @@ import { ChoiceDialog } from './ChoiceDialog'
 import { numberOf } from './domain/analysis'
 import { convertCell, parseCsv } from './domain/csvTable'
 import { footerValue, type Computed } from './domain/formula'
-import type { CellValue, TableColumn, TableRow } from './domain/types'
+import { choiceTone, type CellValue, type TableColumn, type TableRow } from './domain/types'
 
 interface Props {
   name: string
@@ -319,9 +319,8 @@ export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenIte
                     )
                   } else if (isBigList(col)) {
                     const picked = typeof value === 'string' ? value : ''
-                    const tone = picked ? (col.options.choices ?? []).indexOf(picked) : -1
                     body = (
-                      <span className={`cell-tag${picked ? '' : ' is-empty'}`} data-tone={tone >= 0 ? tone % 7 : 'x'}>
+                      <span className={`cell-tag${picked ? '' : ' is-empty'}`} data-tone={picked ? choiceTone(col, picked) : 'x'}>
                         <button
                           type="button"
                           className="cell-select cell-pick"
@@ -341,9 +340,8 @@ export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenIte
                   } else if (col.type === 'lista') {
                     const choices = col.options.choices ?? []
                     const picked = typeof value === 'string' ? value : ''
-                    const tone = picked ? choices.indexOf(picked) : -1
                     body = (
-                      <span className={`cell-tag${picked ? '' : ' is-empty'}`} data-tone={tone >= 0 ? tone % 7 : 'x'}>
+                      <span className={`cell-tag${picked ? '' : ' is-empty'}`} data-tone={picked ? choiceTone(col, picked) : 'x'}>
                         <select
                           className="cell-select"
                           data-cell={`${r}-${c}`}
@@ -355,7 +353,7 @@ export function Grid({ name, columns, rows, computed, disabled, onSet, onOpenIte
                           onChange={(e) => commit(r, c, e.target.value)}
                         >
                           <option value="" />
-                          {[...choices, ...(picked && tone < 0 ? [picked] : [])].map((o) => (
+                          {[...choices, ...(picked && !choices.includes(picked) ? [picked] : [])].map((o) => (
                             <option key={o} value={o}>
                               {o}
                             </option>
