@@ -22,7 +22,7 @@ export const TABLE_TEMPLATES: readonly TableTemplate[] = [
     name: 'Trading (forex)',
     description: 'Los 28 pares, riesgo, resultado, múltiplo R y si seguiste el plan.',
     columns: [
-      { name: 'Fecha', type: 'fecha' },
+      { name: 'Fecha', type: 'fecha', options: { default: 'hoy' } },
       { name: 'Par', type: 'lista', options: { choices: [...FOREX_PAIRS] } },
       { name: 'Dirección', type: 'lista', options: { choices: ['Compra', 'Venta'] } },
       { name: 'Setup', type: 'lista', options: { choices: ['Ruptura', 'Rechazo en S/R', 'Tendencia', 'Reversión', 'Otro'] } },
@@ -43,7 +43,7 @@ export const TABLE_TEMPLATES: readonly TableTemplate[] = [
     name: 'Gastos',
     description: 'Concepto, categoría e importe con el total al pie.',
     columns: [
-      { name: 'Fecha', type: 'fecha' },
+      { name: 'Fecha', type: 'fecha', options: { default: 'hoy' } },
       { name: 'Concepto', type: 'texto' },
       { name: 'Categoría', type: 'lista', options: { choices: ['Casa', 'Comida', 'Transporte', 'Ocio', 'Otros'] } },
       { name: 'Importe', type: 'numero', options: { decimals: 2, footer: 'suma' } },

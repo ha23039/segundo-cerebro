@@ -525,3 +525,23 @@ test('color elegido para cada opción de una lista', async ({ page }) => {
   await page.getByRole('combobox', { name: /^Dirección, fila 1/ }).selectOption('Compra')
   await expect(page.locator('.cell-tag[data-tone="x"]').filter({ has: page.getByRole('combobox', { name: /^Dirección, fila 1/ }) })).toHaveCount(1)
 })
+
+test('la revisión semanal resume lo que registraron las tablas', async ({ page }) => {
+  await newTable(page, 'Mi journal', /Trading/)
+  await page.getByRole('button', { name: 'Añadir fila' }).click()
+  await write(page, 'Resultado', '50')
+  await page.getByRole('button', { name: 'Añadir fila' }).click()
+  await write(page, 'Resultado', '-20', 2)
+  await page.waitForLoadState('networkidle') // que se guarde la última celda antes de salir de la página
+
+  await page.goto('/revision?semana=actual')
+  const section = page.getByRole('region', { name: 'Tus tablas esta semana' })
+  await expect(section.getByRole('link', { name: 'Mi journal' })).toBeVisible()
+  await expect(section).toContainText('2 filas')
+  await expect(section).toContainText('+30')
+  await expect(section).toContainText('acierto 50 %')
+
+  await page.goto('/revision?semana=anterior')
+  await expect(page.getByRole('heading', { name: 'Cómo fue la semana' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Tus tablas esta semana' })).toHaveCount(0)
+})
