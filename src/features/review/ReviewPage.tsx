@@ -7,6 +7,7 @@ import { useOnline } from '../layout/useOnline'
 import { useStatsData } from '../stats/useStatsData'
 import type { SavedReview } from './api'
 import { buildReview, defaultWeek, REVIEW_LIMITS, reviewWeeks, validateReviewText, type Review, type Week, type WeekId } from './domain/review'
+import { TablesWeek } from './TablesWeek'
 import { useReviewMutations, useReviews } from './hooks'
 import './review.css'
 
@@ -186,6 +187,7 @@ export function ReviewPage() {
       {data.loading || reviews.isPending ? <p className="muted">Cargando…</p> : (
         <>
           <Summary review={review} />
+          <TablesWeek week={week} />
           <Editor key={week.from} week={week} saved={saved} />
           <PastReviews reviews={reviews.data ?? []} current={week.from} />
         </>
