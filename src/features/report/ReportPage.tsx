@@ -14,6 +14,7 @@ import { countText } from '../stats/format'
 import { useStatsData } from '../stats/useStatsData'
 import { buildReport, PERIODS, periodRange, rangeDays, type PeriodId } from './report'
 import './report.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 const isPeriod = (v: string | null): v is PeriodId => PERIODS.some((p) => p.id === v)
 
@@ -51,6 +52,7 @@ export function ReportPage() {
 
   return (
     <div className="report">
+      <Breadcrumbs className="no-print" items={[{ label: 'Progreso', to: '/estadisticas' }, { label: 'Informe' }]} />
       <div className="report-controls no-print">
         <h1>Informe</h1>
         <div>

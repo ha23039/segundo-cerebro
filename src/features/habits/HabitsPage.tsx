@@ -8,6 +8,7 @@ import { frequencySummary } from './domain/format'
 import type { Habit } from './domain/types'
 import { useHabitMutations, useHabits } from './hooks'
 import './habits.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 function HabitCard({
   habit,
@@ -99,6 +100,7 @@ export function HabitsPage() {
 
   return (
     <>
+      <Breadcrumbs items={[{ label: 'Hábitos' }]} />
       <div className="page-header">
         <h1>Hábitos</h1>
         <Link className="btn btn-primary" to="/habitos/nuevo">

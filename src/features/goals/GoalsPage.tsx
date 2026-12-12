@@ -11,6 +11,7 @@ import { GoalForm } from './GoalForm'
 import { GoalProgress, PaceTag } from './GoalProgress'
 import { useDeletedGoals, useGoalMutations, useGoals } from './hooks'
 import './goals.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 export function GoalsPage() {
   const today = useToday()
@@ -26,6 +27,7 @@ export function GoalsPage() {
 
   return (
     <>
+      <Breadcrumbs items={[{ label: 'Objetivos' }]} />
       <div className="page-header">
         <h1>Objetivos</h1>
         {!creating && (

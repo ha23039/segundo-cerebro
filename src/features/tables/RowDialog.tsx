@@ -129,15 +129,17 @@ export function RowDialog({ row, index, columns, computed, disabled, onSet, onOp
             Duplicar fila
           </button>
           {confirming ? (
-            <div className="row">
+            <>
               <p className="error small">Se borra la fila y lo que hay escrito en ella.</p>
-              <button type="button" className="btn btn-danger" onClick={onDelete}>
-                Sí, borrar la fila
-              </button>
-              <button type="button" className="btn" onClick={() => setConfirming(false)}>
-                No
-              </button>
-            </div>
+              <div className="dialog-actions">
+                <button type="button" className="btn btn-danger" onClick={onDelete}>
+                  Sí, borrar la fila
+                </button>
+                <button type="button" className="btn" onClick={() => setConfirming(false)}>
+                  No
+                </button>
+              </div>
+            </>
           ) : (
             <button type="button" className="btn btn-danger" disabled={disabled} onClick={() => setConfirming(true)}>
               Borrar fila

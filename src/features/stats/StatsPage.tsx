@@ -6,6 +6,7 @@ import { MonthView } from './MonthView'
 import { useStatsData } from './useStatsData'
 import { WeekView } from './WeekView'
 import './stats.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 const TABS = [
   { id: 'semana', label: 'Semana' },
@@ -25,6 +26,7 @@ export function StatsPage() {
 
   return (
     <div className="stats">
+      <Breadcrumbs items={[{ label: 'Progreso' }]} />
       <h1>Progreso</h1>
       <div className="stats-tabs" role="tablist" aria-label="Vista">
         {TABS.map((t) => (

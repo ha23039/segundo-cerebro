@@ -6,6 +6,7 @@ import { HABIT_PRESETS, type HabitPreset } from './domain/presets'
 import { HabitForm } from './HabitForm'
 import { useHabitMutations, useHabits } from './hooks'
 import './habits.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 export function HabitEditPage() {
   const { id } = useParams()
@@ -22,6 +23,7 @@ export function HabitEditPage() {
 
   return (
     <>
+      <Breadcrumbs items={[{ label: 'Hábitos', to: '/habitos' }, { label: habit ? 'Editar hábito' : 'Nuevo hábito' }]} />
       <h1>{habit ? 'Editar hábito' : 'Nuevo hábito'}</h1>
       {!online && <p className="muted">Sin conexión: no se puede guardar ahora.</p>}
       {!id && (

@@ -15,6 +15,7 @@ import { GoalProgress, PaceTag } from './GoalProgress'
 import { useGoalMutations, useGoals } from './hooks'
 import { milestoneTitleSchema } from './schema'
 import './goals.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 export function GoalPage() {
   const { id } = useParams()
@@ -51,9 +52,7 @@ function GoalDetail({ goal }: { goal: Goal }) {
 
   return (
     <div className="goal-detail">
-      <Link to="/objetivos" className="back-link">
-        Objetivos
-      </Link>
+      <Breadcrumbs items={[{ label: 'Objetivos', to: '/objetivos' }, { label: goal.title }]} />
       <div className="page-header">
         <h1>{goal.title}</h1>
         <PaceTag status={pace.status} />

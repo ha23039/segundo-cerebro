@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 import { todayIn } from '../../lib/dates'
 import { toMessage } from '../../lib/errors'
 import { useProfile } from '../profile/useProfile'
@@ -22,6 +22,7 @@ import { Grid } from './Grid'
 import { useTable, useTableMutations, useTablesMutations } from './hooks'
 import { ItemsDialog } from './ItemsDialog'
 import './tables.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 function TableView({ id }: { id: string }) {
   const navigate = useNavigate()
@@ -91,9 +92,7 @@ function TableView({ id }: { id: string }) {
 
   return (
     <div className="table-page">
-      <p>
-        <Link to="/tablas">Volver a las tablas</Link>
-      </p>
+      <Breadcrumbs items={[{ label: 'Tablas', to: '/tablas' }, { label: data.table.name }]} />
 
       <div className="page-header">
         {renaming === null ? (

@@ -11,6 +11,7 @@ import { DEFAULT_TIMEZONE } from '../profile/useToday'
 import { useUpdateTimezone } from '../profile/useUpdateTimezone'
 import { TrashSection } from './TrashSection'
 import '../habits/habits.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 const PALETTES: { value: Palette; label: string }[] = [
   { value: 'apex', label: 'Apex' },
@@ -39,6 +40,7 @@ export function SettingsPage() {
 
   return (
     <>
+      <Breadcrumbs items={[{ label: 'Ajustes' }]} />
       <h1>Ajustes</h1>
 
       <section className="stack" aria-labelledby="apariencia">

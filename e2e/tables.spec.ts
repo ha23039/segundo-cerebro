@@ -249,7 +249,7 @@ test('las tablas tienen su acceso directo en el menú y se crean desde ahí', as
   await page.getByRole('radio', { name: /Gastos/ }).check()
   await page.getByRole('button', { name: 'Crear tabla' }).click()
   await expect(page).toHaveURL(/\/tablas\/[0-9a-f-]{36}$/)
-  await page.getByRole('link', { name: 'Volver a las tablas' }).click()
+  await page.getByRole('navigation', { name: 'Migas de pan' }).getByRole('link', { name: 'Tablas' }).click()
   await expect(page).toHaveURL(/\/tablas$/)
   await expect(page.getByRole('link', { name: 'Gastos de casa' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Gastos de casa' })).toContainText('0 filas')
@@ -257,7 +257,7 @@ test('las tablas tienen su acceso directo en el menú y se crean desde ahí', as
   await page.getByRole('link', { name: 'Gastos de casa' }).click()
   await page.getByRole('button', { name: 'Añadir fila' }).click()
   await expect(page.getByRole('row')).toHaveCount(3) // cabecera, una fila y el pie
-  await page.getByRole('link', { name: 'Volver a las tablas' }).click()
+  await page.getByRole('navigation', { name: 'Migas de pan' }).getByRole('link', { name: 'Tablas' }).click()
   await expect(page.getByRole('link', { name: 'Gastos de casa' })).toContainText('1 fila')
 })
 
@@ -544,4 +544,27 @@ test('la revisión semanal resume lo que registraron las tablas', async ({ page 
   await page.goto('/revision?semana=anterior')
   await expect(page.getByRole('heading', { name: 'Cómo fue la semana' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Tus tablas esta semana' })).toHaveCount(0)
+})
+
+test('migas de pan y botones ordenados en el diálogo de columna', async ({ page }) => {
+  await newTable(page, 'Con migas', /Trading/)
+  const crumbs = page.getByRole('navigation', { name: 'Migas de pan' })
+  await expect(crumbs.getByRole('link', { name: 'Inicio' })).toBeVisible()
+  await expect(crumbs.getByRole('link', { name: 'Tablas' })).toBeVisible()
+  await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Con migas')
+
+  await page.getByRole('button', { name: /Editar columna Entrada/ }).click()
+  const dialog = page.getByRole('dialog')
+  const save = await dialog.getByRole('button', { name: 'Guardar' }).boundingBox()
+  const cancel = await dialog.getByRole('button', { name: 'Cancelar' }).boundingBox()
+  expect(Math.abs(save!.y - cancel!.y)).toBeLessThan(2) // misma fila
+  expect(Math.abs(save!.width - cancel!.width)).toBeLessThan(2) // mismo ancho
+  const left = await dialog.getByRole('button', { name: 'Mover a la izquierda' }).boundingBox()
+  expect(Math.abs(left!.width - save!.width)).toBeLessThan(2)
+  expect(await dialog.evaluate((d) => d.scrollWidth <= d.clientWidth)).toBe(true)
+  await dialog.getByRole('button', { name: 'Cancelar' }).click()
+
+  await crumbs.getByRole('link', { name: 'Tablas' }).click()
+  await expect(page).toHaveURL(/\/tablas$/)
+  await expect(page.getByRole('navigation', { name: 'Migas de pan' }).locator('[aria-current="page"]')).toHaveText('Tablas')
 })

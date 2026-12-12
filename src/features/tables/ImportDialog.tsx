@@ -52,7 +52,7 @@ export function ImportDialog({ fileName, plan, busy, error, onConfirm, onClose }
             {toMessage(error)}
           </p>
         )}
-        <div className="row">
+        <div className="dialog-actions">
           <button className="btn btn-primary" type="button" disabled={busy || none} onClick={onConfirm}>
             {busy ? 'Importando…' : 'Importar'}
           </button>

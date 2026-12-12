@@ -4,6 +4,7 @@ import { NotesView } from './NotesView'
 import { TablesView } from '../tables/TablesView'
 import '../stats/stats.css'
 import './journal.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 const TABS = [
   { id: 'diario', label: 'Diario' },
@@ -21,6 +22,7 @@ export function JournalPage() {
 
   return (
     <div className="journal-page">
+      <Breadcrumbs items={[{ label: 'Diario' }]} />
       <h1>Diario, notas y tablas</h1>
       <div className="stats-tabs" role="tablist" aria-label="Sección">
         {TABS.map((t) => (

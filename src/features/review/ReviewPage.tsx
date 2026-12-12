@@ -10,6 +10,7 @@ import { buildReview, defaultWeek, REVIEW_LIMITS, reviewWeeks, validateReviewTex
 import { TablesWeek } from './TablesWeek'
 import { useReviewMutations, useReviews } from './hooks'
 import './review.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 const isWeek = (v: string | null): v is WeekId => v === 'actual' || v === 'anterior'
 
@@ -161,6 +162,7 @@ export function ReviewPage() {
 
   return (
     <div className="review">
+      <Breadcrumbs items={[{ label: 'Progreso', to: '/estadisticas' }, { label: 'Revisión semanal' }]} />
       <div className="page-header">
         <h1>Revisión semanal</h1>
         <Link className="btn" to="/informe">

@@ -245,7 +245,7 @@ export function ColumnDialog({ column, columns, busy, error, canMoveLeft, canMov
           </p>
         )}
 
-        <div className="row">
+        <div className="dialog-actions">
           <button className="btn btn-primary" type="submit" disabled={busy}>
             {busy ? 'Guardando…' : 'Guardar'}
           </button>
@@ -256,7 +256,8 @@ export function ColumnDialog({ column, columns, busy, error, canMoveLeft, canMov
 
         {column && onMove && onDelete && (
           <div className="column-extra">
-            <div className="row">
+            <p className="eyebrow">Posición</p>
+            <div className="dialog-actions">
               <button className="btn" type="button" disabled={!canMoveLeft || busy} onClick={() => onMove(-1)}>
                 Mover a la izquierda
               </button>
@@ -264,16 +265,19 @@ export function ColumnDialog({ column, columns, busy, error, canMoveLeft, canMov
                 Mover a la derecha
               </button>
             </div>
+            <p className="eyebrow column-danger">Zona delicada</p>
             {confirmDelete ? (
-              <div className="row">
+              <>
                 <p className="error small">Se borra la columna y lo que hay escrito en ella.</p>
-                <button className="btn btn-danger" type="button" disabled={busy} onClick={onDelete}>
-                  Sí, borrar columna
-                </button>
-                <button className="btn" type="button" onClick={() => setConfirmDelete(false)}>
-                  No
-                </button>
-              </div>
+                <div className="dialog-actions">
+                  <button className="btn btn-danger" type="button" disabled={busy} onClick={onDelete}>
+                    Sí, borrar columna
+                  </button>
+                  <button className="btn" type="button" onClick={() => setConfirmDelete(false)}>
+                    No
+                  </button>
+                </div>
+              </>
             ) : (
               <button className="btn btn-danger" type="button" onClick={() => setConfirmDelete(true)}>
                 Borrar columna
