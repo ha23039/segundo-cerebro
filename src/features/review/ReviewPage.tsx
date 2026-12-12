@@ -7,8 +7,10 @@ import { useOnline } from '../layout/useOnline'
 import { useStatsData } from '../stats/useStatsData'
 import type { SavedReview } from './api'
 import { buildReview, defaultWeek, REVIEW_LIMITS, reviewWeeks, validateReviewText, type Review, type Week, type WeekId } from './domain/review'
+import { TablesWeek } from './TablesWeek'
 import { useReviewMutations, useReviews } from './hooks'
 import './review.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 const isWeek = (v: string | null): v is WeekId => v === 'actual' || v === 'anterior'
 
@@ -160,6 +162,7 @@ export function ReviewPage() {
 
   return (
     <div className="review">
+      <Breadcrumbs items={[{ label: 'Progreso', to: '/estadisticas' }, { label: 'Revisión semanal' }]} />
       <div className="page-header">
         <h1>Revisión semanal</h1>
         <Link className="btn" to="/informe">
@@ -186,6 +189,7 @@ export function ReviewPage() {
       {data.loading || reviews.isPending ? <p className="muted">Cargando…</p> : (
         <>
           <Summary review={review} />
+          <TablesWeek week={week} />
           <Editor key={week.from} week={week} saved={saved} />
           <PastReviews reviews={reviews.data ?? []} current={week.from} />
         </>

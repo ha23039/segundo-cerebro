@@ -9,3 +9,4 @@
 .review-form textarea { width: 100%; }
 .review-past { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
 .review-past .card { display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere; }
+.review-tables { list-style: none; padding-left: 0; gap: 6px; }

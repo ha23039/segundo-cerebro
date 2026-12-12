@@ -8,6 +8,7 @@ import type { Note } from './domain/types'
 import { useNote, useNoteMutations } from './hooks'
 import { NOTE_BODY_MAX, NOTE_TITLE_MAX, validateNote, type NoteErrors } from './schema'
 import './journal.css'
+import { Breadcrumbs } from '../layout/Breadcrumbs'
 
 function Preview({ source }: { source: string }) {
   const html = useMemo(() => renderMarkdown(source), [source])
@@ -146,6 +147,7 @@ export function NotePage() {
 
   return (
     <div className="note-page">
+      <Breadcrumbs items={[{ label: 'Diario', to: '/diario' }, { label: 'Notas', to: '/diario?vista=notas' }, { label: isNew ? 'Nueva nota' : 'Nota' }]} />
       <h1>{isNew ? 'Nueva nota' : 'Nota'}</h1>
       {!isNew && query.isPending && <p className="muted">Cargando…</p>}
       {!isNew && query.isError && (
